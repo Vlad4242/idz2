@@ -1,0 +1,22 @@
+# Забороняємо перегляд списку файлів у папках через браузер
+Options -Indexes
+
+# Якщо модуль mod_rewrite підключений до Apache
+<IfModule mod_rewrite.c>
+    RewriteEngine On  # Вмикаємо модуль перезапису URL
+    
+    # Якщо користувач заходить на кореневий URL (example.com/)
+    # перенаправляємо його на сторінку логіну
+    RewriteRule ^$ public/login.php [L]
+</IfModule>
+
+# Якщо модуль mod_authz_core підключений до Apache
+<IfModule mod_authz_core.c>
+    
+    # Забороняємо прямий доступ до внутрішніх файлів через браузер
+    # Тобто example.com/includes/config.php відкрити НЕ можна
+    <FilesMatch "^(config|db|auth|crypto|helpers)\.php$">
+        Require all denied
+    </FilesMatch>
+    
+</IfModule>

@@ -1,0 +1,461 @@
+/* змінні з кольорами які використовуються по всьому сайту */
+:root {
+    --bg: #0F172A;           /* темно-синій фон сторінки */
+    --card: #111827;         /* трохи темніший фон для карток */
+    --layer: #1F2937;        /* світліший для інпутів та меню */
+    --text: #F9FAFB;         /* майже білий колір тексту */
+    --muted: #9CA3AF;        /* сірий для другорядного тексту */
+    --accent: #14B8A6;       /* бірюзовий акцентний колір */
+    --accent-hover: #0D9488; /* темніший бірюзовий при наведенні */
+    --error: #EF4444;        /* червоний для помилок */
+    --warning: #F59E0B;      /* жовтий для попереджень */
+    --success: #22C55E;      /* зелений для успіху */
+    --border: #374151;       /* темно-сірий для рамок */
+}
+
+/* padding та border враховуються у розмір елемента */
+* {
+    box-sizing: border-box;
+}
+
+/* базові стилі для всієї сторінки */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* стилі для всіх посилань */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* сторінка входу - картка по центру екрану */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* біла картка з формою входу */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+/* квадратик CV зверху форми входу */
+.brand-mark {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: var(--accent);
+    color: #042f2e;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* великі заголовки на сторінках */
+.login-card h1,
+.page-header h1,
+.delete-panel h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+/* текст під заголовком на сторінці входу */
+.login-card p {
+    margin: 10px 0 28px;
+    color: var(--muted);
+}
+
+/* головний макет сторінки - сайдбар зліва і контент справа */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ліва бічна панель з навігацією */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 28px 20px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+}
+
+/* назва Credentials Vault в сайдбарі */
+.sidebar-brand {
+    margin-bottom: 30px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* список посилань в навігації */
+.sidebar nav {
+    display: grid;
+    gap: 10px;
+}
+
+/* кожне посилання в навігації */
+.sidebar a {
+    display: block;
+    padding: 12px 14px;
+    color: var(--muted);
+    border-radius: 8px;
+}
+
+/* активне посилання або при наведенні - підсвічується */
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--layer);
+    color: var(--text);
+}
+
+/* права частина сторінки де знаходиться основний вміст */
+.content {
+    width: 100%;
+    padding: 34px;
+}
+
+/* вужча версія контенту для сторінок з формами */
+.content.narrow {
+    max-width: 900px;
+}
+
+/* шапка сторінки - заголовок зліва кнопка справа */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+/* маленький текст "Secure vault" над заголовком */
+.eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* рядок пошуку з кнопкою */
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+/* форма з полями одне під одним */
+.form {
+    display: grid;
+    gap: 12px;
+}
+
+/* підписи над полями форми */
+label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* стилі для полів вводу та текстових областей */
+input,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--layer);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+}
+
+/* текстова область може розтягуватись по висоті */
+textarea {
+    resize: vertical;
+}
+
+/* підсвічування поля коли користувач клікає на нього */
+input:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+}
+
+/* базові стилі для всіх кнопок */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.btn:hover {
+    color: var(--text);
+}
+
+/* зелена кнопка - основна дія (зберегти, увійти) */
+.btn-primary {
+    background: var(--accent);
+    color: #042f2e;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    color: #ecfeff;
+}
+
+/* сіра кнопка - другорядна дія (скасувати, назад) */
+.btn-secondary {
+    background: var(--layer);
+    border: 1px solid var(--border);
+}
+
+/* жовта кнопка - редагування */
+.btn-warning {
+    background: var(--warning);
+    color: #111827;
+}
+
+/* червона кнопка - видалення */
+.btn-danger {
+    background: var(--error);
+}
+
+/* менша версія кнопки для карток записів */
+.btn-small {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* кнопка розтягнута на всю ширину */
+.btn-full {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* загальні стилі для панелей та карток */
+.panel,
+.empty-state,
+.record-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* панель з внутрішніми відступами */
+.panel {
+    padding: 24px;
+}
+
+/* блок який показується коли немає жодного запису */
+.empty-state {
+    max-width: 680px;
+    padding: 28px;
+}
+
+.empty-state h2 {
+    margin: 0 0 10px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* список всіх карток записів */
+.records-list {
+    display: grid;
+    gap: 14px;
+}
+
+/* одна картка запису в списку */
+.record-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px;
+}
+
+/* назва ресурсу в картці */
+.record-main h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.record-main p {
+    margin: 8px 0;
+    color: var(--text);
+}
+
+/* другорядний текст в картці та сторінці деталей */
+.record-main span,
+.details span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* кнопки дій картки, форми та рядок з паролем */
+.record-actions,
+.form-actions,
+.password-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* відступ зверху для кнопок форми */
+.form-actions {
+    margin-top: 10px;
+}
+
+/* деталі запису на сторінці перегляду */
+.details {
+    display: grid;
+    gap: 20px;
+}
+
+/* кожен рядок деталей відділяється лінією */
+.details > div {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* останній рядок без лінії знизу */
+.details > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.details p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* повідомлення про помилку або успіх */
+.alert {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+/* червоне повідомлення про помилку */
+.alert-error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+/* панель підтвердження видалення */
+.delete-panel {
+    text-align: center;
+}
+
+.delete-panel p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* кнопки по центру на сторінці видалення */
+.delete-panel .form-actions {
+    justify-content: center;
+}
+
+/* жовтий знак оклику на сторінці видалення */
+.warning-icon {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* адаптив для планшетів - екран менше 820px */
+@media (max-width: 820px) {
+    /* сайдбар переїжджає вгору сторінки */
+    .app-shell {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* посилання навігації в три колонки */
+    .sidebar nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .content {
+        padding: 24px;
+    }
+
+    /* елементи розташовуються вертикально */
+    .page-header,
+    .record-card,
+    .search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .record-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+/* адаптив для мобільних - екран менше 520px */
+@media (max-width: 520px) {
+    .login-card {
+        padding: 26px;
+    }
+
+    /* посилання навігації в одну колонку */
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+}
